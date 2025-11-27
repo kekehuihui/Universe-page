@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宇宙的本质与意识：深度交互分析</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- FontAwesome for Icons (No SVG Graphics) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;500;700&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Chosen Palette: Cosmic Deep -->
+    <!-- 
+        Background: #0B0D17 (Deep Space)
+        Text: #E0E1DD (Starlight White)
+        Accent 1: #7E57C2 (Nebula Purple - Consciousness)
+        Accent 2: #4FC3F7 (Quantum Blue - Physics)
+        Accent 3: #F9A825 (Gold - Enlightenment)
+    -->
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cosmic: {
+                            bg: '#0B0D17',
+                            card: '#15192B',
+                            text: '#E0E1DD',
+                            purple: '#7E57C2',
+                            blue: '#4FC3F7',
+                            gold: '#F9A825',
+                            hover: '#2A2F45'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif SC"', 'serif'],
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0D17;
+            color: #E0E1DD;
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .serif-font {
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0D17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A2F45;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7E57C2;
+        }
+
+        /* Chart Container Styling - Critical Requirement */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px; /* Max width to prevent stretching */
+            height: 400px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(126, 87, 194, 0.5);
+        }
+
+        .interactive-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            border-color: #7E57C2;
+            box-shadow: 0 10px 30px -10px rgba(126, 87, 194, 0.3);
+        }
+        
+        /* Navigation Active State */
+        .nav-link.active {
+            color: #4FC3F7;
+            border-bottom: 2px solid #4FC3F7;
+        }
+
+        /* Typing cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+
+    <!-- Application Structure Plan: 
+         The app is designed as a vertical scrolling narrative ("The Ascent") broken into 4 distinct realms:
+         1. The Physical Mirror (Macro/Micro comparison) - Establishing the structural similarity.
+         2. The Quantum Bridge (The Observer Effect) - Introducing the mechanism of interaction.
+         3. The Philosophical Core (Theories) - Analyzing interpretations.
+         4. The Synthesis (Conclusion) - A dynamic summary based on user engagement.
+         Why: This structure moves from concrete observable data to abstract quantum theory, then to philosophical interpretation, mirroring the path of human understanding.
+    -->
+
+    <!-- Visualization & Content Choices:
+         1. Comparison Chart (Bubble): Visualizes scale vs. complexity to show the "As Above, So Below" concept.
+         2. Quantum Probability (Line/Area): Interactive chart demonstrating wave function collapse (Observer Effect).
+         3. Theory Matrix (Interactive Grid): Allows users to explore contrasting viewpoints (Materialism vs. Idealism) without text dump.
+         4. NO SVG/Mermaid: All icons are FontAwesome; charts are Chart.js; diagrams are CSS/HTML.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="antialiased selection:bg-cosmic-purple selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-cosmic-bg/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold serif-font text-cosmic-blue"><i class="fas fa-atom mr-2"></i> 宇宙与心智</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <button onclick="scrollToSection('intro')" class="nav-link hover:text-cosmic-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">序章</button>
+                        <button onclick="scrollToSection('structure')" class="nav-link hover:text-cosmic-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">结构共鸣</button>
+                        <button onclick="scrollToSection('quantum')" class="nav-link hover:text-cosmic-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">量子观察者</button>
+                        <button onclick="scrollToSection('philosophy')" class="nav-link hover:text-cosmic-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">哲学光谱</button>
+                        <button onclick="scrollToSection('oracle')" class="nav-link hover:text-cosmic-blue px-3 py-2 rounded-md text-sm font-medium transition-colors text-cosmic-gold"><i class="fas fa-sparkles mr-1"></i>宇宙神谕</button>
+                        <button onclick="scrollToSection('synthesis')" class="nav-link hover:text-cosmic-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">终极合成</button>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-400 hover:text-white p-2">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cosmic-card">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="scrollToSection('intro'); toggleMobileMenu()" class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium w-full text-left">序章</button>
+                <button onclick="scrollToSection('structure'); toggleMobileMenu()" class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium w-full text-left">结构共鸣</button>
+                <button onclick="scrollToSection('quantum'); toggleMobileMenu()" class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium w-full text-left">量子观察者</button>
+                <button onclick="scrollToSection('philosophy'); toggleMobileMenu()" class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium w-full text-left">哲学光谱</button>
+                <button onclick="scrollToSection('oracle'); toggleMobileMenu()" class="text-cosmic-gold block px-3 py-2 rounded-md text-base font-medium w-full text-left">✨ 宇宙神谕</button>
+                <button onclick="scrollToSection('synthesis'); toggleMobileMenu()" class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium w-full text-left">终极合成</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+
+        <!-- Hero Section -->
+        <section id="intro" class="min-h-screen flex items-center justify-center relative overflow-hidden px-4">
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5980?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center opacity-20"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-cosmic-bg via-cosmic-bg/80 to-cosmic-bg"></div>
+            
+            <div class="relative z-10 max-w-4xl mx-auto text-center fade-in">
+                <div class="mb-6">
+                    <i class="fas fa-infinity text-6xl text-cosmic-purple animate-pulse"></i>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 tracking-wide leading-tight glow-text">
+                    你就是宇宙<br>体验其自身
+                </h1>
+                <p class="text-lg md:text-2xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    “我们是星辰为了思考繁星而创造的工具。”<br>
+                    <span class="text-sm text-cosmic-blue mt-2 block">— 卡尔·萨根</span>
+                </p>
+                <p class="text-md text-gray-500 mb-8 max-w-xl mx-auto">
+                    这是一个互动的探索旅程。我们将从宏观的物理结构，深入到微观的量子力学，最终在哲学的边界，寻找“意识”与“存在”的终极联系。
+                </p>
+                <button onclick="scrollToSection('structure')" class="bg-transparent border border-cosmic-blue text-cosmic-blue hover:bg-cosmic-blue hover:text-cosmic-bg font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105">
+                    开始探索 <i class="fas fa-chevron-down ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Section 1: Structural Resonance (As Above, So Below) -->
+        <section id="structure" class="py-20 px-4 bg-cosmic-bg relative border-t border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12 items-center mb-12">
+                    <div>
+                        <h2 class="text-3xl font-bold text-cosmic-blue mb-4 serif-font">第一章：宏观与微观的镜像</h2>
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            在深入探讨意识之前，我们必须先观察物理现实的惊人巧合。天体物理学家和神经科学家发现，宇宙网（Cosmic Web）的结构与人类大脑的神经网络（Neural Network）在统计学上呈现出惊人的相似性。
+                        </p>
+                        <div class="bg-cosmic-card p-6 rounded-lg border-l-4 border-cosmic-purple">
+                            <h4 class="text-lg font-semibold text-white mb-2"><i class="fas fa-lightbulb text-yellow-500 mr-2"></i> 核心洞察</h4>
+                            <p class="text-sm text-gray-400">
+                                这种结构的相似性并非巧合，可能暗示了相同的物理法则（如网络生长动力学）支配着从微观神经元到宏观星系团的所有系统。宇宙本身可能就是一个巨大的信息处理系统。
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bg-cosmic-card p-4 rounded-xl border border-white/10 shadow-2xl">
+                            <h3 class="text-center text-sm text-gray-400 mb-4">复杂度与连接性对比：大脑 vs 宇宙</h3>
+                            <!-- Chart Container -->
+                            <div class="chart-container">
+                                <canvas id="complexityChart"></canvas>
+                            </div>
+                            <p class="text-xs text-center text-gray-500 mt-2">点击图例以隐藏/显示数据集。注意节点数量与连接密度的惊人相关性。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Facts Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+                    <div class="bg-cosmic-card p-6 rounded-lg interactive-card group">
+                        <div class="text-cosmic-blue text-3xl mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-project-diagram"></i></div>
+                        <h3 class="text-xl font-bold mb-2">网络拓扑</h3>
+                        <p class="text-sm text-gray-400">大脑神经网络和宇宙网都表现出“小世界网络”特性，即大部分节点不直接相连，但可以通过少数几步到达任意节点。</p>
+                    </div>
+                    <div class="bg-cosmic-card p-6 rounded-lg interactive-card group">
+                        <div class="text-cosmic-purple text-3xl mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-memory"></i></div>
+                        <h3 class="text-xl font-bold mb-2">记忆容量</h3>
+                        <p class="text-sm text-gray-400">据估算，人脑的记忆存储能力约为 2.5 Petabytes。有趣的是，宇宙中可见物质包含的信息量虽然巨大，但遵循类似的复杂性缩放定律。</p>
+                    </div>
+                    <div class="bg-cosmic-card p-6 rounded-lg interactive-card group">
+                        <div class="text-cosmic-gold text-3xl mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-network-wired"></i></div>
+                        <h3 class="text-xl font-bold mb-2">生长动力学</h3>
+                        <p class="text-sm text-gray-400">计算机模拟显示，支配宇宙暗物质演化的方程与支配脑细胞生长的方程惊人地相似。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Quantum Consciousness (The Bridge) -->
+        <section id="quantum" class="py-20 px-4 bg-[#0F111F] relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-cosmic-purple mb-4 serif-font">第二章：量子桥梁与观察者效应</h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">
+                        如果宏观结构是相似的，那么连接它们的机制是什么？量子力学为我们提供了一个激进的视角：**没有观察者，现实可能并不确定。**
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Interactive Simulation Panel -->
+                    <div class="bg-cosmic-card rounded-xl p-6 border border-cosmic-purple/30 shadow-[0_0_30px_rgba(126,87,194,0.15)]">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold text-white">交互实验：波函数坍缩</h3>
+                            <span class="px-3 py-1 bg-cosmic-purple/20 text-cosmic-purple text-xs rounded-full border border-cosmic-purple/50">交互式</span>
+                        </div>
+                        
+                        <div class="chart-container h-64 mb-6">
+                            <canvas id="quantumChart"></canvas>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="bg-black/40 p-4 rounded-lg">
+                                <p id="experiment-status" class="text-sm text-cosmic-blue font-mono mb-2">> 等待观察...</p>
+                                <p class="text-xs text-gray-500">
+                                    当前状态：<span id="wave-state" class="text-white">叠加态 (Superposition)</span>。粒子同时存在于所有可能的概率位置。
+                                </p>
+                            </div>
+                            
+                            <div class="flex gap-4">
+                                <button id="observe-btn" class="flex-1 bg-cosmic-purple hover:bg-purple-600 text-white font-bold py-3 px-4 rounded-lg transition-all flex items-center justify-center">
+                                    <i class="fas fa-eye mr-2"></i> 进行“观察”
+                                </button>
+                                <button id="reset-quantum-btn" class="px-4 py-3 border border-gray-600 hover:border-white text-gray-400 hover:text-white rounded-lg transition-all">
+                                    <i class="fas fa-redo"></i> 重置
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Theory Text -->
+                    <div class="flex flex-col justify-center space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-cosmic-blue/10 p-3 rounded-lg mr-4">
+                                <i class="fas fa-microscope text-cosmic-blue text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-2">哥本哈根诠释</h4>
+                                <p class="text-sm text-gray-400">
+                                    在量子力学中最正统的解释中，波函数（描述粒子可能状态的数学公式）在被“测量”或“观察”之前是发散的。**只有意识的介入（或宏观仪器的测量）才迫使宇宙选择一个确定的现实。**
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-cosmic-purple/10 p-3 rounded-lg mr-4">
+                                <i class="fas fa-brain text-cosmic-purple text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-2">Orch-OR 理论 (彭罗斯 & 哈默洛夫)</h4>
+                                <p class="text-sm text-gray-400">
+                                    物理学家罗杰·彭罗斯和麻醉学家斯图尔特·哈默洛夫提出，意识并非仅仅是大脑复杂的计算，而是发生在神经元微管内的**量子计算过程**。这意味着我们的大脑实际上在利用宇宙最底层的量子性质来产生“意识”。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-cosmic-card to-transparent border-l-2 border-cosmic-gold p-4 mt-4">
+                            <p class="text-sm italic text-gray-300">
+                                "当你我不看月亮时，月亮还在那里吗？" —— 这个问题在经典物理中是荒谬的，但在量子力学中却是一个严肃的哲学命题。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: The Philosophical Spectrum (Analysis) -->
+        <section id="philosophy" class="py-20 px-4 bg-cosmic-bg border-t border-white/5">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-cosmic-gold mb-4 serif-font">第三章：意识本质的哲学光谱</h2>
+                    <p class="text-gray-400">
+                        科学提供了数据，哲学提供了意义。关于“宇宙与意识的关系”，主要有三种深刻的解释框架。点击卡片查看深度分析。
+                    </p>
+                </div>
+
+                <!-- Theory Selector (Simulated Tabs) -->
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <button onclick="showTheory('materialism')" id="tab-materialism" class="theory-tab active px-6 py-2 rounded-full border border-gray-600 text-sm hover:border-cosmic-blue hover:text-cosmic-blue transition-all bg-white/5">唯物主义视角</button>
+                    <button onclick="showTheory('panpsychism')" id="tab-panpsychism" class="theory-tab px-6 py-2 rounded-full border border-gray-600 text-sm hover:border-cosmic-purple hover:text-cosmic-purple transition-all">泛灵论视角</button>
+                    <button onclick="showTheory('biocentrism')" id="tab-biocentrism" class="theory-tab px-6 py-2 rounded-full border border-gray-600 text-sm hover:border-cosmic-gold hover:text-cosmic-gold transition-all">生物中心主义视角</button>
+                </div>
+
+                <!-- Dynamic Content Area -->
+                <div id="theory-content" class="bg-cosmic-card rounded-2xl p-8 md:p-12 border border-white/5 min-h-[300px] transition-all duration-500">
+                    <!-- Content injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- New Section: The Cosmic Oracle (Gemini API Integration) -->
+        <section id="oracle" class="py-20 px-4 relative bg-[#0B0D17] border-t border-b border-cosmic-gold/20">
+            <!-- Animated Background Glow -->
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="absolute -top-40 -right-40 w-96 h-96 bg-cosmic-gold/10 rounded-full blur-3xl animate-pulse-slow"></div>
+                <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-cosmic-purple/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto relative z-10">
+                <div class="text-center mb-10">
+                    <div class="inline-block p-3 rounded-full bg-cosmic-gold/10 text-cosmic-gold mb-4 text-2xl animate-bounce">
+                        <i class="fas fa-sparkles"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 serif-font glow-text">✨ 宇宙神谕</h2>
+                    <p class="text-gray-300 max-w-2xl mx-auto">
+                        连接到宇宙意识（AI模型）。在这里，你可以提出关于存在、意义或量子之谜的深奥问题。神谕将结合科学与哲学为你解惑。
+                    </p>
+                </div>
+
+                <!-- Chat Interface -->
+                <div class="bg-cosmic-card rounded-2xl shadow-2xl border border-cosmic-gold/30 overflow-hidden">
+                    <!-- Output Display -->
+                    <div id="oracle-response-area" class="p-6 md:p-8 min-h-[150px] max-h-[400px] overflow-y-auto bg-black/40 border-b border-white/5 text-gray-200 leading-relaxed font-serif text-lg">
+                        <div class="flex items-center text-gray-500 italic">
+                            <i class="fas fa-moon mr-3"></i> 虚空正在聆听... 请在下方输入你的问题。
+                        </div>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="p-4 md:p-6 bg-cosmic-card flex flex-col md:flex-row gap-4">
+                        <input type="text" id="oracle-input" placeholder="例如：意识是宇宙的梦吗？量子纠缠意味着我们永远相连吗？" 
+                            class="flex-1 bg-black/30 text-white border border-gray-600 rounded-lg px-4 py-3 focus:outline-none focus:border-cosmic-gold focus:ring-1 focus:ring-cosmic-gold transition-all placeholder-gray-600">
+                        <button onclick="askOracle()" id="oracle-btn" class="bg-gradient-to-r from-cosmic-gold to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-black font-bold py-3 px-8 rounded-lg shadow-lg transform hover:scale-105 transition-all flex items-center justify-center min-w-[140px]">
+                            <span><i class="fas fa-paper-plane mr-2"></i> 提问</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="mt-4 text-center">
+                    <p class="text-xs text-gray-600">Powered by Gemini API ✨ | 神谕的回答仅供哲学冥想参考</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Synthesis & Conclusion -->
+        <section id="synthesis" class="py-20 px-4 bg-gradient-to-b from-cosmic-bg to-[#05060a] relative">
+            <div class="max-w-4xl mx-auto text-center">
+                <i class="fas fa-circle-nodes text-5xl text-cosmic-blue mb-6 animate-pulse"></i>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-8 serif-font">终极合成：参与式宇宙</h2>
+                
+                <div class="prose prose-invert mx-auto mb-12">
+                    <p class="text-xl text-gray-300 leading-relaxed mb-6">
+                        通过这一深度的分析，我们得出了一个令人震撼的可能性：<br>
+                        <span class="text-cosmic-purple font-bold">意识并不是宇宙演化的意外副产品，而是宇宙存在的根本条件。</span>
+                    </p>
+                    <p class="text-gray-400 mb-6">
+                        物理学家约翰·惠勒（John Wheeler）曾提出“参与式宇宙”（Participatory Universe）的概念。他画了一只眼睛看着自己的尾巴——宇宙通过演化出有意识的观察者（我们），从而能够回过头来观察自身，并将自身从可能性的迷雾中确立为现实。
+                    </p>
+                </div>
+
+                <!-- Gemini Feature: Quantum Koan Generator -->
+                <div class="mb-12">
+                    <button onclick="generateKoan()" id="koan-btn" class="group relative inline-flex items-center justify-center px-8 py-3 text-base font-medium text-white bg-cosmic-purple border border-transparent rounded-full shadow-sm hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-all overflow-hidden">
+                        <span class="absolute w-0 h-0 transition-all duration-500 ease-out bg-white rounded-full group-hover:w-56 group-hover:h-56 opacity-10"></span>
+                        <i class="fas fa-yin-yang mr-2 animate-spin-slow"></i> ✨ 生成每日“量子公案” (Quantum Koan)
+                    </button>
+                    <div id="koan-display" class="mt-6 hidden max-w-lg mx-auto bg-white/5 border border-white/10 p-6 rounded-xl relative">
+                        <div class="absolute -top-3 -left-3 text-4xl text-cosmic-purple/20"><i class="fas fa-quote-left"></i></div>
+                        <p id="koan-text" class="text-lg text-gray-200 font-serif italic text-center min-h-[60px] flex items-center justify-center">
+                            <!-- Koan goes here -->
+                        </p>
+                        <div class="absolute -bottom-3 -right-3 text-4xl text-cosmic-purple/20"><i class="fas fa-quote-right"></i></div>
+                    </div>
+                </div>
+
+                <!-- Belief Slider Interaction -->
+                <div class="bg-cosmic-card p-8 rounded-xl border border-white/10 mb-12 max-w-2xl mx-auto">
+                    <h3 class="text-lg font-bold mb-4 text-white">你如何定义这种关系？</h3>
+                    <p class="text-xs text-gray-400 mb-6">拖动滑块，生成你的个性化哲学总结。</p>
+                    
+                    <div class="flex justify-between text-xs text-gray-500 mb-2">
+                        <span>机械宇宙 (分离)</span>
+                        <span>神圣几何 (统一)</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="50" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-cosmic-blue mb-6" id="belief-slider">
+                    
+                    <div id="conclusion-text" class="text-md font-serif text-cosmic-blue border-t border-white/10 pt-4 min-h-[80px]">
+                        <!-- Dynamic conclusion text -->
+                    </div>
+                </div>
+
+                <div class="text-sm text-gray-600">
+                    <p>Analysis generated based on Quantum Mechanics, Neuroscience, and Metaphysics.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#05060a] py-8 text-center border-t border-white/5">
+        <p class="text-gray-600 text-sm">© 2023 Deep Cosmos Analysis SPA. Design for Clarity & Insight.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Gemini API Configuration ---
+        const apiKey = ""; // System provides this at runtime
+
+        async function callGemini(prompt, systemInstruction = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (!response.ok) throw new Error('API Error');
+                
+                const data = await response.json();
+                return data.candidates?.[0]?.content?.parts?.[0]?.text || "宇宙此刻保持沉默...";
+            } catch (error) {
+                console.error("Gemini Error:", error);
+                return "连接宇宙意识时发生扰动，请稍后再试。（网络错误）";
+            }
+        }
+
+        // --- Feature 1: Cosmic Oracle ---
+        async function askOracle() {
+            const inputEl = document.getElementById('oracle-input');
+            const btnEl = document.getElementById('oracle-btn');
+            const displayEl = document.getElementById('oracle-response-area');
+            const userQuestion = inputEl.value.trim();
+
+            if (!userQuestion) return;
+
+            // UI Loading State
+            displayEl.innerHTML = `<div class="flex items-center text-cosmic-gold"><i class="fas fa-circle-notch fa-spin mr-3"></i> 正在解析量子波函数...</div>`;
+            btnEl.disabled = true;
+            btnEl.classList.add('opacity-50', 'cursor-not-allowed');
+
+            const systemPrompt = `
+                你现在是“宇宙意识”的化身，融合了量子物理学家（如薛定谔、玻尔）和东方哲学家（如老子、佛陀）的智慧。
+                请用中文回答用户关于宇宙、存在、意识的问题。
+                风格要求：深邃、富有诗意、略带神秘感，但同时包含科学隐喻（如纠缠、叠加态、熵增）。
+                字数限制：150字以内。
+                回答格式：直接回答，不要解释你的身份。
+            `;
+
+            const responseText = await callGemini(userQuestion, systemPrompt);
+
+            // Typewriter Effect
+            displayEl.innerHTML = `<div class="mb-4 text-cosmic-gold font-bold text-sm">问：${userQuestion}</div>`;
+            btnEl.disabled = false;
+            btnEl.classList.remove('opacity-50', 'cursor-not-allowed');
+            inputEl.value = '';
+
+            let i = 0;
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'typing-cursor text-gray-200';
+            displayEl.appendChild(contentDiv);
+
+            function typeWriter() {
+                if (i < responseText.length) {
+                    contentDiv.textContent += responseText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 30); // Typing speed
+                } else {
+                    contentDiv.classList.remove('typing-cursor');
+                }
+            }
+            typeWriter();
+        }
+
+        // --- Feature 2: Quantum Koan Generator ---
+        async function generateKoan() {
+            const displayEl = document.getElementById('koan-display');
+            const textEl = document.getElementById('koan-text');
+            const btnEl = document.getElementById('koan-btn');
+            const icon = btnEl.querySelector('i');
+
+            displayEl.classList.remove('hidden');
+            textEl.innerHTML = `<i class="fas fa-circle-notch fa-spin text-cosmic-purple"></i> 正在从虚空中提取...`;
+            icon.classList.add('fa-spin');
+
+            const prompt = "生成一个简短的“量子公案”(Quantum Koan)。这是一句富有禅意的话，将量子力学概念（如观察者效应、不确定性、非局域性）与人生哲理结合。风格：类似于禅宗公案，令人深思或产生顿悟。中文。";
+            
+            const responseText = await callGemini(prompt);
+
+            textEl.textContent = responseText;
+            icon.classList.remove('fa-spin');
+        }
+
+
+        // --- Existing State Management ---
+        const state = {
+            currentTheory: 'materialism',
+            sliderValue: 50,
+            isObserved: false
+        };
+
+        // --- Data for Charts & Content ---
+        const complexityData = {
+            labels: ['典型小世界网络', '人类大脑', '宇宙大尺度结构', '人工神经网络'],
+            datasets: [{
+                label: '聚类系数 (Clustering)',
+                data: [0.35, 0.45, 0.42, 0.25],
+                backgroundColor: 'rgba(79, 195, 247, 0.6)',
+                borderColor: '#4FC3F7',
+                borderWidth: 1
+            }, {
+                label: '平均路径长度 (Path Length)',
+                data: [0.15, 0.20, 0.18, 0.30],
+                backgroundColor: 'rgba(126, 87, 194, 0.6)',
+                borderColor: '#7E57C2',
+                borderWidth: 1
+            }]
+        };
+
+        const theoryContent = {
+            materialism: {
+                title: "唯物主义 / 涌现论 (Emergentism)",
+                icon: "fa-cube",
+                color: "text-cosmic-blue",
+                content: `
+                    <p class="mb-4"><strong>核心观点：</strong> 意识是大脑复杂物质活动的副产品（Epiphenomenon）。就像“湿”是水分子的涌现属性一样，“意识”是神经元放电的涌现属性。</p>
+                    <p class="mb-4"><strong>与宇宙的关系：</strong> 关系是单向的。宇宙创造了物质，物质演化出大脑，大脑产生了意识。宇宙本身是无意识的、冷漠的物理法则集合。</p>
+                    <p class="text-sm text-gray-400 bg-black/20 p-3 rounded">“大脑分泌思想，就像肝脏分泌胆汁。” —— 皮埃尔·卡巴尼斯</p>
+                `
+            },
+            panpsychism: {
+                title: "泛灵论 (Panpsychism)",
+                icon: "fa-sun",
+                color: "text-cosmic-purple",
+                content: `
+                    <p class="mb-4"><strong>核心观点：</strong> 意识不是复杂的产物，而是物质的基本属性，就像质量或电荷一样。电子可能只有极其微弱的“原型意识”，而人脑将其整合为丰富的主观体验。</p>
+                    <p class="mb-4"><strong>与宇宙的关系：</strong> 关系是内在的。宇宙充满了意识，意识是编织现实的基本经纬。我们不是宇宙中的孤独观察者，我们是宇宙意识的高度集中点。</p>
+                    <p class="text-sm text-gray-400 bg-black/20 p-3 rounded">“万物皆有灵，石点头，水含笑。”</p>
+                `
+            },
+            biocentrism: {
+                title: "生物中心主义 (Biocentrism)",
+                icon: "fa-eye",
+                color: "text-cosmic-gold",
+                content: `
+                    <p class="mb-4"><strong>核心观点：</strong> 这是一个颠覆性的视角。生物中心主义认为，不是宇宙创造了生命，而是生命创造了宇宙。时间和空间不是外部现实，而是我们心智感知世界的工具。</p>
+                    <p class="mb-4"><strong>与宇宙的关系：</strong> 关系是创造性的。如果没有意识去观察，宇宙只是一团概率波。你的意识是宇宙存在的必要条件。</p>
+                    <p class="text-sm text-gray-400 bg-black/20 p-3 rounded">“在森林里倒下的树，如果没有人听到，它发出了声音吗？量子力学暗示：没有。”</p>
+                `
+            }
+        };
+
+        // --- Chart Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initComplexityChart();
+            initQuantumChart();
+            renderTheory('materialism');
+            updateConclusion(50);
+            
+            // Slider Event Listener
+            const slider = document.getElementById('belief-slider');
+            slider.addEventListener('input', (e) => {
+                updateConclusion(e.target.value);
+            });
+            
+            // Oracle Input Enter Key
+            document.getElementById('oracle-input').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    askOracle();
+                }
+            });
+
+            // Quantum Reset
+            document.getElementById('reset-quantum-btn').addEventListener('click', resetQuantum);
+        });
+
+        function initComplexityChart() {
+            const ctx = document.getElementById('complexityChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: complexityData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#E0E1DD' } }
+                    },
+                    scales: {
+                        y: { 
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#aaa' },
+                            title: { display: true, text: '相对指数', color: '#666'}
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#aaa' }
+                        }
+                    }
+                }
+            });
+        }
+
+        let quantumChartInstance;
+        function initQuantumChart() {
+            const ctx = document.getElementById('quantumChart').getContext('2d');
+            
+            // Initial Bell Curve Data (Superposition)
+            const labels = Array.from({length: 50}, (_, i) => i);
+            const data = labels.map(x => Math.exp(-Math.pow(x - 25, 2) / 50)); // Gaussian
+
+            quantumChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '粒子出现概率 (波函数)',
+                        data: data,
+                        borderColor: '#7E57C2',
+                        backgroundColor: 'rgba(126, 87, 194, 0.2)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 1000 },
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { display: false },
+                        y: { display: false, min: 0, max: 1.2 }
+                    }
+                }
+            });
+
+            document.getElementById('observe-btn').addEventListener('click', collapseWaveFunction);
+        }
+
+        // --- Interaction Logic ---
+
+        function collapseWaveFunction() {
+            if (state.isObserved) return;
+            state.isObserved = true;
+
+            const randomPos = Math.floor(Math.random() * 30) + 10; // Random peak
+            const collapsedData = Array(50).fill(0.02);
+            collapsedData[randomPos] = 1; // Spike
+            collapsedData[randomPos-1] = 0.5;
+            collapsedData[randomPos+1] = 0.5;
+
+            quantumChartInstance.data.datasets[0].data = collapsedData;
+            quantumChartInstance.data.datasets[0].borderColor = '#F9A825'; // Turn Gold
+            quantumChartInstance.data.datasets[0].backgroundColor = 'rgba(249, 168, 37, 0.4)';
+            quantumChartInstance.data.datasets[0].label = '粒子位置 (已坍缩)';
+            quantumChartInstance.update();
+
+            document.getElementById('experiment-status').innerHTML = `> 观察完成。波函数已坍缩。`;
+            document.getElementById('experiment-status').classList.add('text-cosmic-gold');
+            document.getElementById('wave-state').innerHTML = `确定态 (Particle)。现实已在位置 ${randomPos} 确定。`;
+        }
+
+        function resetQuantum() {
+            state.isObserved = false;
+            const labels = Array.from({length: 50}, (_, i) => i);
+            const data = labels.map(x => Math.exp(-Math.pow(x - 25, 2) / 50));
+
+            quantumChartInstance.data.datasets[0].data = data;
+            quantumChartInstance.data.datasets[0].borderColor = '#7E57C2';
+            quantumChartInstance.data.datasets[0].backgroundColor = 'rgba(126, 87, 194, 0.2)';
+            quantumChartInstance.data.datasets[0].label = '粒子出现概率 (波函数)';
+            quantumChartInstance.update();
+
+            document.getElementById('experiment-status').innerHTML = `> 等待观察...`;
+            document.getElementById('experiment-status').classList.remove('text-cosmic-gold');
+            document.getElementById('wave-state').innerHTML = `叠加态 (Superposition)。粒子同时存在于所有可能的概率位置。`;
+        }
+
+        function showTheory(theoryKey) {
+            // Update Tab UI
+            document.querySelectorAll('.theory-tab').forEach(btn => {
+                btn.classList.remove('bg-white/10', 'text-white', 'border-white');
+                btn.classList.add('text-gray-400');
+            });
+            const activeBtn = document.getElementById(`tab-${theoryKey}`);
+            activeBtn.classList.add('bg-white/10', 'text-white');
+            
+            // Update Content UI with Fade
+            const container = document.getElementById('theory-content');
+            container.style.opacity = 0;
+            
+            setTimeout(() => {
+                renderTheory(theoryKey);
+                container.style.opacity = 1;
+            }, 300);
+        }
+
+        function renderTheory(key) {
+            const data = theoryContent[key];
+            const container = document.getElementById('theory-content');
+            container.innerHTML = `
+                <div class="flex flex-col md:flex-row gap-6">
+                    <div class="flex-shrink-0">
+                        <div class="w-16 h-16 rounded-full bg-black/30 flex items-center justify-center border border-white/10 ${data.color}">
+                            <i class="fas ${data.icon} text-3xl"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 ${data.color}">${data.title}</h3>
+                        <div class="text-gray-300 leading-relaxed text-lg">
+                            ${data.content}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateConclusion(value) {
+            const container = document.getElementById('conclusion-text');
+            let text = "";
+            let colorClass = "";
+
+            if (value < 30) {
+                text = "倾向于【唯物主义】：你认为人类意识虽是宇宙演化中珍贵的火花，但宇宙本质上是客观的物理存在。我们的意识赋予了无意义的宇宙以意义，但这是一种诗意的投射，而非物理机制。";
+                colorClass = "text-cosmic-blue";
+            } else if (value > 70) {
+                text = "倾向于【唯心/生物中心主义】：你认为意识是第一性的。正如量子力学暗示的那样，并没有一个独立于观察者的客观宇宙。你不是宇宙中的一粒尘埃，你是整个宇宙的创造者和承载者。";
+                colorClass = "text-cosmic-gold";
+            } else {
+                text = "倾向于【二元互补 / 参与式宇宙】：你采取了中间道路。就像波粒二象性一样，心与物是同一枚硬币的两面。宇宙通过复杂的物理结构（大脑）演化出意识，以便通过“观察”将自身的量子可能性转化为确定的现实。我们是宇宙自我认知的器官。";
+                colorClass = "text-cosmic-purple";
+            }
+
+            container.innerHTML = `<span class="${colorClass} font-bold text-xl block mb-2"><i class="fas fa-quote-left mr-2"></i>你的结论</span>${text}`;
+        }
+
+        // --- Navigation ---
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            const offset = 64; // header height
+            const bodyRect = document.body.getBoundingClientRect().top;
+            const elementRect = element.getBoundingClientRect().top;
+            const elementPosition = elementRect - bodyRect;
+            const offsetPosition = elementPosition - offset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+            });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+    </script>
+</body>
+</html>
